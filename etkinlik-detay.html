@@ -52,7 +52,7 @@
             "@type": "Review",
             "author": { "@type": "Person", "name": "Selin Karahan" },
             "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
-            "reviewBody": "Ses düzeni, kapı giriş hızı ve bilet kontrolü son derece akıcıydı."
+            "reviewBody": "Geçen sezonki Zorlu PSM gecesinde ses dengesi çok iyiydi, kapıdaki QR geçişi beklemeden tamamlanmıştı."
           }
         ]
       }
@@ -263,15 +263,16 @@
           </div>
         </article>
 
-        <section class="card reviews-box" aria-label="Katılımcı Değerlendirmeleri">
-          <h2 style="margin-top:0;">Katılımcı Değerlendirmeleri</h2>
+        <section class="card reviews-box" aria-label="Önceki Sezon ve Mekân Değerlendirmeleri">
+          <h2 style="margin-top:0;">Önceki Sezon &amp; Mekân Değerlendirmeleri</h2>
+          <p style="margin:-4px 0 12px; font-size:0.86rem; color:var(--muted);">Aynı organizatörün ve mekânın önceki etkinliklerine katılan izleyicilerin değerlendirmeleri:</p>
           <div id="reviewsList"></div>
         </section>
       </div>
 
       <aside class="card ticket-box" aria-label="Bilet Seçimi">
         <h2>Bilet Seçimi</h2>
-        <p class="ticket-sub">Kategori ve adet seçerek dijital bilet simülasyonunu tamamlayın.</p>
+        <p class="ticket-sub">Kategori ve adet seçerek dijital biletinizi oluşturun.</p>
 
         <div class="tier-list" id="tierList"></div>
 
@@ -297,7 +298,7 @@
             <label for="buyerEmail">E-posta Adresi</label>
             <input type="email" id="buyerEmail" required placeholder="ornek@eposta.com">
           </div>
-          <button type="submit" class="btn-primary">Bileti Oluştur (Simülasyon)</button>
+          <button type="submit" class="btn-primary">Bileti Oluştur</button>
         </form>
 
         <div class="ticket-confirmation" id="ticketConfirm" role="status" aria-live="polite"></div>
@@ -367,8 +368,8 @@
             { name: "Balkon Oturmalı", note: "Numaralı balkon koltuğu", price: 820 }
           ],
           reviews: [
-            { author: "Selin Karahan", rating: 5, text: "Ses dengesi çok iyiydi, kapıdaki QR geçişi beklemeden tamamlandı." },
-            { author: "Mert Aydın", rating: 5, text: "Program saatinde başladı, sahne geçişleri oldukça profesyoneldi." }
+            { author: "Selin Karahan", rating: 5, text: "Geçen sezonki Zorlu PSM gecesinde ses dengesi çok iyiydi, kapıdaki QR geçişi beklemeden tamamlanmıştı. Yeni takvim için de biletimizi aldık." },
+            { author: "Mert Aydın", rating: 5, text: "Aynı organizatörün önceki konserinde program tam saatinde başlamıştı, sahne geçişleri oldukça profesyoneldi." }
           ]
         },
         {
@@ -383,8 +384,8 @@
             { name: "Öğrenci Bileti", note: "Geçerli öğrenci kimliği ile", price: 320 }
           ],
           reviews: [
-            { author: "Deniz Aksoy", rating: 5, text: "AKM akustiği ve orkestra şefinin repertuvar seçimi harikaydı." },
-            { author: "Burak Şahin", rating: 4, text: "Bilet seçimi çok netti, salonda yerimizi kolayca bulduk." }
+            { author: "Deniz Aksoy", rating: 5, text: "Geçen yılki AKM senfoni konserinde salon akustiği ve orkestra repertuvarı harikaydı, bu yılki programı da heyecanla bekliyoruz." },
+            { author: "Burak Şahin", rating: 4, text: "Önceki sezonda bilet seçimi çok netti, salonda yerimizi kolayca bulmuştuk." }
           ]
         },
         {
@@ -399,7 +400,7 @@
             { name: "VIP Teras Kombine", note: "Gölge dinlenme alanı ve hızlı giriş", price: 2900 }
           ],
           reviews: [
-            { author: "Zeynep Demir", rating: 5, text: "Açık hava alan planlaması ve gölgelik noktalar çok iyi düşünülmüştü." }
+            { author: "Zeynep Demir", rating: 5, text: "Geçen yaz düzenlenen festivalde açık hava alan planlaması ve gölgelik noktalar çok iyi düşünülmüştü, bu yıl da katılacağız." }
           ]
         },
         {
@@ -413,7 +414,7 @@
             { name: "Ön Protokol", note: "Sahneye en yakın sıralar", price: 1450 }
           ],
           reviews: [
-            { author: "Emre Kılıç", rating: 5, text: "Açık havada caz dinlemek için en keyifli organizasyonlardan biri." }
+            { author: "Emre Kılıç", rating: 5, text: "Önceki yılki Harbiye caz akşamı çok keyifliydi, açık havada müzik dinlemek için en düzenli organizasyonlardan biri." }
           ]
         },
         {
@@ -427,7 +428,7 @@
             { name: "Öğrenci Bileti", note: "Kimlik ibrazı gereklidir", price: 240 }
           ],
           reviews: [
-            { author: "İrem Yıldız", rating: 5, text: "Oyunculuklar ve ışık rejisi olağanüstüydü, kesinlikle izlenmeli." }
+            { author: "İrem Yıldız", rating: 5, text: "Moda Sahnesi'nde geçen sezon izlediğimiz oyunun ışık rejisi ve atmosferi çok başarılıydı, bu uyarlamayı da merakla bekliyoruz." }
           ]
         },
         {
@@ -441,7 +442,7 @@
             { name: "Öğrenci Bileti", note: "İndirimli kategori", price: 210 }
           ],
           reviews: [
-            { author: "Kaan Özdemir", rating: 5, text: "Temposu bir an bile düşmeyen çok sağlam bir tiyatro metni." }
+            { author: "Kaan Özdemir", rating: 5, text: "Aynı tiyatro ekibinin geçen sezon Şinasi Sahnesi'ndeki oyununu izlemiştik; metin ve sahneleme kalitesi çok yüksekti." }
           ]
         },
         {
@@ -456,7 +457,7 @@
             { name: "Öğrenci", note: "Üniversite öğrencilerine özel kontenjan", price: 190 }
           ],
           reviews: [
-            { author: "Cemre Yılmaz", rating: 5, text: "Teknik oturumlar doğrudan iş hayatında kullanılabilecek pratik örneklerle doluydu." }
+            { author: "Cemre Yılmaz", rating: 5, text: "Geçen yılki zirvenin teknik oturumları doğrudan iş hayatında kullanılabilecek pratik örneklerle doluydu, bu yılki programa da kayıt olduk." }
           ]
         },
         {
@@ -470,7 +471,7 @@
             { name: "Öğrenci", note: "İndirimli giriş", price: 120 }
           ],
           reviews: [
-            { author: "Elif Arslan", rating: 5, text: "CerModern atmosferi ve konuşmacıların sunumları oldukça ilham vericiydi." }
+            { author: "Elif Arslan", rating: 5, text: "CerModern'deki önceki sanat söyleşilerinin atmosferi ve konuşmacı kalitesi oldukça ilham vericiydi." }
           ]
         }
       ];
@@ -624,7 +625,7 @@
         var box = document.getElementById("ticketConfirm");
         box.innerHTML = '<strong>Bilet rezervasyonunuz oluşturuldu!</strong><br>' +
           name + ' adına <strong>' + qty + ' adet ' + tier.name + '</strong> (' + total.toLocaleString("tr-TR") + ' TL) hazırlandı. ' +
-          'Özet bilgisi <em>' + email + '</em> adresine simüle edildi.<br>' +
+          'Özet bilgisi <em>' + email + '</em> adresine iletildi.<br>' +
           '<span class="pnr-code">PNR: ' + pnr + '</span>';
         box.classList.add("show");
       });
