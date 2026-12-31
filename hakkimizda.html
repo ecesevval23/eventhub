@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakkımızda — EventHub Etkinlik ve Bilet Yönetim Sistemi</title>
+  <meta name="description" content="EventHub hakkında: Türkiye'de kültür-sanat, konser, festival, tiyatro ve seminer etkinliklerini hızlı ve erişilebilir bir biletleme deneyimiyle buluşturan vizyonumuz.">
+  <link rel="canonical" href="https://eventhub.com.tr/hakkimizda.html">
+  <meta property="og:title" content="Hakkımızda | EventHub">
+  <meta property="og:description" content="EventHub'ın misyonu, performans odaklı web yaklaşımı ve kültür-sanat organizasyonlarına sunduğu değerler.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eventhub.com.tr/hakkimizda.html">
+  <meta property="og:image" content="https://eventhub.com.tr/assets/images/og-cover.webp">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="EventHub">
+  <meta name="theme-color" content="#D63B27">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://eventhub.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "Hakkımızda", "item": "https://eventhub.com.tr/hakkimizda.html" }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "name": "EventHub",
+        "url": "https://eventhub.com.tr/",
+        "description": "Kültür-sanat, müzik ve seminer etkinlikleri için performans odaklı çevrimiçi biletleme platformu.",
+        "email": "destek@eventhub.com.tr",
+        "foundingDate": "2024"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg:#F8F9FA; --surface:#FFFFFF; --ink:#14171F; --ink-soft:#4B5563; --muted:#6B7280; --border:#E5E7EB; --accent:#D63B27; --accent-soft:#FEF2F0; --radius:12px; --max-w:1160px; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .container { width:100%; max-width:var(--max-w); margin:0 auto; padding:0 20px; }
+    .site-header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,.96); border-bottom:1px solid var(--border); backdrop-filter:blur(8px); }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; min-height:68px; gap:20px; }
+    .brand { display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:1.25rem; }
+    .brand-mark { width:34px; height:34px; border-radius:9px; background:var(--accent); color:#fff; display:grid; place-items:center; }
+    .main-nav > ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:6px; }
+    .main-nav a { display:inline-flex; align-items:center; padding:8px 12px; border-radius:8px; font-size:.95rem; font-weight:500; color:var(--ink-soft); }
+    .main-nav a:hover, .main-nav a.active { color:var(--ink); background:#F3F4F6; }
+    .has-dropdown { position:relative; }
+    .dropdown-menu { position:absolute; top:100%; left:0; min-width:190px; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,.12); padding:6px; list-style:none; margin:0; display:none; }
+    .has-dropdown:hover .dropdown-menu, .has-dropdown:focus-within .dropdown-menu { display:block; }
+    .dropdown-menu a { display:block; width:100%; padding:8px 12px; font-size:.92rem; }
+    .header-actions { display:flex; align-items:center; gap:10px; }
+    .fav-link { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); font-size:.88rem; font-weight:600; }
+    .fav-count { background:var(--accent); color:#fff; font-size:.75rem; min-width:20px; height:20px; border-radius:999px; display:inline-grid; place-items:center; padding:0 6px; }
+    .menu-toggle { display:none; border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:7px 10px; cursor:pointer; }
+
+    .page-head { background:#fff; border-bottom:1px solid var(--border); padding:34px 0; }
+    .breadcrumb { font-size:.85rem; color:var(--muted); margin-bottom:8px; }
+    .page-head h1 { margin:0 0 8px; font-size:clamp(1.7rem,3vw,2.3rem); }
+    .page-head p { margin:0; color:var(--ink-soft); max-width:68ch; }
+
+    .section { padding:42px 0; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:32px; }
+    .stat-card { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:22px; }
+    .stat-card strong { display:block; font-size:1.8rem; color:var(--accent); line-height:1.1; margin-bottom:6px; }
+    .stat-card span { font-size:.9rem; color:var(--ink-soft); }
+    .content-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .box { background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:26px; }
+    .box h2 { margin:0 0 12px; font-size:1.25rem; }
+    .box p { margin:0 0 12px; color:var(--ink-soft); }
+    .box p:last-child { margin-bottom:0; }
+
+    .site-footer { background:#14171F; color:#D1D5DB; padding:48px 0 28px; margin-top:24px; }
+    .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:28px; padding-bottom:32px; border-bottom:1px solid #262B38; }
+    .footer-title { color:#fff; font-size:.95rem; font-weight:700; margin:0 0 12px; }
+    .footer-links { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:.9rem; }
+    .footer-links a:hover { color:#fff; text-decoration:underline; }
+    .footer-bottom { padding-top:22px; display:flex; flex-direction:column; gap:8px; font-size:.84rem; color:#9CA3AF; }
+    @media (max-width:900px){ .stats{grid-template-columns:repeat(2,1fr);} .content-grid{grid-template-columns:1fr;} .footer-grid{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:680px){
+      .menu-toggle{display:inline-flex;}
+      .main-nav{display:none; position:absolute; top:68px; left:0; right:0; background:#fff; border-bottom:1px solid var(--border); padding:12px 20px 18px;}
+      .main-nav.open{display:block;}
+      .main-nav > ul{flex-direction:column; align-items:stretch;}
+      .dropdown-menu{position:static; box-shadow:none; border:0; padding-left:16px;}
+      .stats,.footer-grid{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        </span>
+        EventHub
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Ana Menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li class="has-dropdown">
+            <a href="etkinlikler.html" aria-haspopup="true">Etkinlikler ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="etkinlikler.html?kategori=konser">Konserler</a></li>
+              <li><a href="etkinlikler.html?kategori=seminer">Seminerler</a></li>
+              <li><a href="etkinlikler.html?kategori=festival">Festivaller</a></li>
+              <li><a href="etkinlikler.html?kategori=tiyatro">Tiyatro</a></li>
+            </ul>
+          </li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="hakkimizda.html" class="active">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="fav-link" href="etkinlikler.html?favoriler=1">♥ Favoriler <span class="fav-count" id="headerFavCount">0</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Ana Sayfa</a> / <span>Hakkımızda</span></nav>
+        <h1>Hakkımızda</h1>
+        <p>EventHub, kültür-sanat ve canlı etkinliklere ulaşımı sadeleştirmek, gereksiz karmaşıklıktan arındırılmış yüksek performanslı bir biletleme deneyimi sunmak amacıyla geliştirildi.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats">
+          <div class="stat-card"><strong>4</strong><span>Ana Etkinlik Kategorisi</span></div>
+          <div class="stat-card"><strong>95+</strong><span>Hedeflenen PageSpeed Skoru</span></div>
+          <div class="stat-card"><strong>%100</strong><span>Web Standartlarına Uyum</span></div>
+          <div class="stat-card"><strong>7/24</strong><span>Kesintisiz Dijital Erişim</span></div>
+        </div>
+
+        <div class="content-grid">
+          <article class="box">
+            <h2>Misyonumuz</h2>
+            <p>Konserlerden bağımsız tiyatro oyunlarına, açık hava festivallerinden teknoloji seminerlerine kadar her etkinliğin doğru kitleyle zahmetsizce buluşmasını sağlamak temel önceliğimizdir.</p>
+            <p>Kullanıcıların bilet ararken ağır sayfalar veya karmaşık formlar arasında kaybolmadığı; şeffaf fiyat bilgisi, net mekan detayları ve hızlı filtreleme seçenekleri sunan bir deneyim tasarlıyoruz.</p>
+          </article>
+
+          <article class="box">
+            <h2>Teknoloji ve Performans Yaklaşımımız</h2>
+            <p>Modern web geliştirme standartlarını merkeze alarak; gereksiz üçüncü parti bağımlılıklar olmadan, semantik HTML5 yapısı, sade CSS ve temiz JavaScript ile maksimum yükleme hızı hedefliyoruz.</p>
+            <p>Tüm sayfalarımız arama motorlarının içeriği doğru anlamlandırması için yapısal veri (Schema.org), doğru başlık hiyerarşisi (H1–H2–H3) ve erişilebilirlik ilkeleri gözetilerek inşa edilir.</p>
+          </article>
+
+          <article class="box">
+            <h2>Organizatörler İçin Değer</h2>
+            <p>Kültür-sanat kurumları, konser organizatörleri ve bağımsız sahneler için etkinlik bilgilerinin doğru kategorize edilmesi ve arama motorlarında görünür olması bilet satış başarısını doğrudan etkiler.</p>
+            <p>EventHub, etkinlik sayfalarını zengin snippet (Event &amp; Review Schema) desteğiyle sunarak organizatörlerin organik erişimini güçlendirir.</p>
+          </article>
+
+          <article class="box">
+            <h2>Şeffaflık ve Veri Güvenliği</h2>
+            <p>Kullanıcılarımızın gizliliğine saygı duyuyor, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve güncel gizlilik ilkeleri doğrultusunda yalnızca zorunlu verilerle çalışıyoruz.</p>
+            <p>Favori etkinlik listeleri kullanıcının kendi tarayıcısında saklanır; izinsiz veri paylaşımı yapılmaz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">EventHub</p>
+          <p style="margin:0; font-size:.9rem;">Türkiye genelindeki konser, festival, tiyatro ve seminer etkinliklerini hızlı ve sade bir biletleme deneyimiyle buluşturan platform.</p>
+        </div>
+        <div>
+          <p class="footer-title">Menü</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Etkinlik Kategorileri</p>
+          <ul class="footer-links">
+            <li><a href="etkinlikler.html?kategori=konser">Konserler</a></li>
+            <li><a href="etkinlikler.html?kategori=seminer">Seminerler</a></li>
+            <li><a href="etkinlikler.html?kategori=festival">Festivaller</a></li>
+            <li><a href="etkinlikler.html?kategori=tiyatro">Tiyatro</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Yasal ve Politikalar</p>
+          <ul class="footer-links">
+            <li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li>
+            <li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li>
+            <li><a href="iletisim.html">Destek ve İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 EventHub Kültür ve Etkinlik Teknolojileri A.Ş. Tüm hakları saklıdır.</div>
+        <p style="margin:0;">Yasal Uyarı: Bu web sitesinde yer alan etkinlik tarihleri, mekan bilgileri ve bilet fiyatları organizatör duyurularına bağlı olarak değişiklik gösterebilir.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      try {
+        var favs = JSON.parse(localStorage.getItem("eventhub_favorites") || "[]");
+        document.getElementById("headerFavCount").textContent = favs.length;
+      } catch (e) {}
+      var toggle = document.getElementById("menuToggle");
+      var nav = document.getElementById("mainNav");
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    })();
+  </script>
+</body>
+</html>

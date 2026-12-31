@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etkinlik Detayı ve Online Bilet | EventHub</title>
+  <meta name="description" content="EventHub etkinlik detay sayfası: program bilgileri, mekan detayları, katılımcı yorumları, favorilere ekleme ve hızlı online bilet seçimi.">
+  <link rel="canonical" href="https://eventhub.com.tr/etkinlik-detay.html">
+  <meta property="og:title" content="Etkinlik Detayı ve Online Bilet | EventHub">
+  <meta property="og:description" content="Etkinlik detaylarını inceleyin, bilet kategorinizi seçin ve dijital biletinizi saniyeler içinde oluşturun.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eventhub.com.tr/etkinlik-detay.html">
+  <meta property="og:image" content="https://eventhub.com.tr/assets/images/konser-rock.webp">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="EventHub">
+  <meta name="theme-color" content="#D63B27">
+
+  <script type="application/ld+json" id="dynamicSchema">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://eventhub.com.tr/" },
+          { "@type": "ListItem", "position": 2, "name": "Etkinlikler", "item": "https://eventhub.com.tr/etkinlikler.html" },
+          { "@type": "ListItem", "position": 3, "name": "Etkinlik Detayı", "item": "https://eventhub.com.tr/etkinlik-detay.html" }
+        ]
+      },
+      {
+        "@type": "Event",
+        "name": "İstanbul Indie & Alternatif Rock Gecesi",
+        "startDate": "2027-01-16T21:00:00+03:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "image": "https://eventhub.com.tr/assets/images/konser-rock.webp",
+        "description": "Bağımsız müzik sahnesinin öne çıkan grupları akustik ve elektrik performanslarıyla Zorlu PSM Turkcell Sahnesi'nde buluşuyor.",
+        "location": {
+          "@type": "Place",
+          "name": "Zorlu PSM Turkcell Sahnesi",
+          "address": { "@type": "PostalAddress", "addressLocality": "İstanbul", "addressCountry": "TR" }
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "650",
+          "priceCurrency": "TRY",
+          "availability": "https://schema.org/InStock",
+          "url": "https://eventhub.com.tr/etkinlik-detay.html?id=istanbul-indie-gecesi"
+        },
+        "review": [
+          {
+            "@type": "Review",
+            "author": { "@type": "Person", "name": "Selin Karahan" },
+            "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+            "reviewBody": "Ses düzeni, kapı giriş hızı ve bilet kontrolü son derece akıcıydı."
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F8F9FA; --surface: #FFFFFF; --ink: #14171F; --ink-soft: #4B5563; --muted: #6B7280;
+      --border: #E5E7EB; --accent: #D63B27; --accent-dark: #B52E1D; --accent-soft: #FEF2F0;
+      --success-bg: #ECFDF5; --success-ink: #065F46; --radius: 12px;
+      --shadow: 0 1px 3px rgba(15,23,42,.06), 0 4px 16px rgba(15,23,42,.04); --max-w: 1160px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--border); backdrop-filter: blur(8px); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+    .main-nav > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 6px; }
+    .main-nav a { display: inline-flex; align-items: center; gap: 5px; padding: 8px 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 500; color: var(--ink-soft); }
+    .main-nav a:hover, .main-nav a.active { color: var(--ink); background: #F3F4F6; }
+    .has-dropdown { position: relative; }
+    .dropdown-menu { position: absolute; top: 100%; left: 0; min-width: 190px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 12px 28px rgba(15,23,42,.12); padding: 6px; list-style: none; margin: 0; display: none; }
+    .has-dropdown:hover .dropdown-menu, .has-dropdown:focus-within .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; width: 100%; padding: 8px 12px; font-size: 0.92rem; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .fav-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 0.88rem; font-weight: 600; }
+    .fav-count { background: var(--accent); color: #fff; font-size: 0.75rem; min-width: 20px; height: 20px; border-radius: 999px; display: inline-grid; place-items: center; padding: 0 6px; }
+    .menu-toggle { display: none; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+
+    .crumb-bar { background: #fff; border-bottom: 1px solid var(--border); padding: 14px 0; font-size: 0.86rem; color: var(--muted); }
+    .crumb-bar a:hover { color: var(--accent); }
+
+    .detail-layout { display: grid; grid-template-columns: 1.45fr 0.95fr; gap: 28px; padding: 30px 0 56px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .cover-wrap { position: relative; aspect-ratio: 16 / 9; background: #14171F; }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .content-pad { padding: 24px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .badge { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--accent-soft); color: var(--accent-dark); }
+    .fav-action {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; font-family: inherit;
+    }
+    .fav-action[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.2; letter-spacing: -0.02em; }
+    .meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; padding: 16px; background: #F9FAFB; border: 1px solid var(--border); border-radius: 10px; }
+    .meta-item small { display: block; font-size: 0.78rem; color: var(--muted); }
+    .meta-item strong { font-size: 0.94rem; }
+    h2 { font-size: 1.2rem; margin: 24px 0 10px; }
+    .rules-list { margin: 0; padding-left: 18px; color: var(--ink-soft); font-size: 0.94rem; }
+    .rules-list li { margin-bottom: 6px; }
+
+    /* Reviews */
+    .reviews-box { margin-top: 24px; padding: 24px; }
+    .review-item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .review-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.92rem; }
+    .stars { color: #D97706; letter-spacing: 1px; }
+    .review-item p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+    /* Ticket Box */
+    .ticket-box { position: sticky; top: 88px; padding: 22px; }
+    .ticket-box h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .ticket-sub { margin: 0 0 16px; font-size: 0.88rem; color: var(--ink-soft); }
+    .tier-list { display: grid; gap: 10px; margin-bottom: 16px; }
+    .tier-option {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer;
+    }
+    .tier-option.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .tier-option input { accent-color: var(--accent); margin-right: 8px; }
+    .tier-name { font-weight: 600; font-size: 0.93rem; }
+    .tier-note { display: block; font-size: 0.78rem; color: var(--muted); }
+    .tier-price { font-weight: 800; white-space: nowrap; }
+
+    .qty-row { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; padding: 10px 12px; background: #F9FAFB; border-radius: 9px; border: 1px solid var(--border); }
+    .qty-controls { display: inline-flex; align-items: center; gap: 10px; }
+    .qty-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 6px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800; padding-top: 10px; margin: 10px 0 16px; border-top: 1px solid var(--border); }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; }
+    .form-group input { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; font-family: inherit; }
+    .btn-primary {
+      width: 100%; padding: 12px 16px; border: 0; border-radius: 10px; background: var(--accent);
+      color: #fff; font-weight: 700; font-size: 0.98rem; cursor: pointer; font-family: inherit;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .ticket-confirmation {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success-ink);
+      border: 1px solid #A7F3D0;
+      font-size: 0.9rem;
+    }
+    .ticket-confirmation.show { display: block; }
+    .pnr-code { display: inline-block; margin-top: 6px; padding: 4px 10px; background: #fff; border: 1px dashed #059669; border-radius: 6px; font-family: monospace; font-weight: 800; font-size: 1rem; }
+
+    /* Related */
+    .related-sec { padding-bottom: 48px; }
+    .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 14px; }
+    .mini-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .mini-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .mini-card-body { padding: 14px; }
+    .mini-card-body h3 { margin: 4px 0 6px; font-size: 0.98rem; }
+    .mini-card-body p { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+
+    .site-footer { background: #14171F; color: #D1D5DB; padding: 48px 0 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; padding-bottom: 32px; border-bottom: 1px solid #262B38; }
+    .footer-title { color: #FFFFFF; font-size: 0.95rem; font-weight: 700; margin: 0 0 12px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 0.9rem; }
+    .footer-links a:hover { color: #FFFFFF; text-decoration: underline; }
+    .footer-bottom { padding-top: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 0.84rem; color: #9CA3AF; }
+
+    @media (max-width: 920px) { .detail-layout { grid-template-columns: 1fr; } .ticket-box { position: static; } .related-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) {
+      .menu-toggle { display: inline-flex; }
+      .main-nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 20px 18px; }
+      .main-nav.open { display: block; }
+      .main-nav > ul { flex-direction: column; align-items: stretch; }
+      .dropdown-menu { position: static; box-shadow: none; border: 0; padding-left: 16px; }
+      .meta-grid, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>
+        </span>
+        EventHub
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Ana Menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li class="has-dropdown">
+            <a href="etkinlikler.html" class="active" aria-haspopup="true">Etkinlikler ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="etkinlikler.html?kategori=konser">Konserler</a></li>
+              <li><a href="etkinlikler.html?kategori=seminer">Seminerler</a></li>
+              <li><a href="etkinlikler.html?kategori=festival">Festivaller</a></li>
+              <li><a href="etkinlikler.html?kategori=tiyatro">Tiyatro</a></li>
+            </ul>
+          </li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="fav-link" href="etkinlikler.html?favoriler=1">♥ Favoriler <span class="fav-count" id="headerFavCount">0</span></a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="crumb-bar">
+    <div class="container">
+      <a href="index.html">Ana Sayfa</a> / <a href="etkinlikler.html">Etkinlikler</a> / <span id="crumbTitle">Etkinlik Detayı</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="detail-layout">
+      <div>
+        <article class="card">
+          <div class="cover-wrap">
+            <img id="evImage" src="assets/images/konser-rock.webp" alt="Etkinlik görseli" width="800" height="450" fetchpriority="high">
+          </div>
+          <div class="content-pad">
+            <div class="tag-row">
+              <span class="badge" id="evCategory">Konser</span>
+              <button type="button" class="fav-action" id="detailFavBtn" aria-pressed="false">♡ Favorilere Ekle</button>
+            </div>
+            <h1 id="evTitle">Yükleniyor...</h1>
+            <p id="evSummary" style="color:var(--ink-soft); margin:0;"></p>
+
+            <div class="meta-grid">
+              <div class="meta-item"><small>Tarih ve Saat</small><strong id="evDate">-</strong></div>
+              <div class="meta-item"><small>Mekan</small><strong id="evVenue">-</strong></div>
+              <div class="meta-item"><small>Organizatör</small><strong id="evOrganizer">-</strong></div>
+              <div class="meta-item"><small>Süre / Yaş Sınırı</small><strong id="evMetaExtra">-</strong></div>
+            </div>
+
+            <h2>Etkinlik Hakkında</h2>
+            <p id="evDescription" style="color:var(--ink-soft);"></p>
+
+            <h2>Etkinlik Kuralları</h2>
+            <ul class="rules-list">
+              <li>Kapı açılışı etkinlik saatinden 45 dakika önce yapılmaktadır.</li>
+              <li>Dijital QR / PNR biletinizin mobil cihazınızda hazır bulunması giriş sürecini hızlandırır.</li>
+              <li>Organizatör, programda zorunlu nedenlerle saat değişikliği yapma hakkını saklı tutar.</li>
+              <li>Etkinlik alanına dışarıdan yiyecek, içecek ve profesyonel kayıt ekipmanı alınmamaktadır.</li>
+            </ul>
+          </div>
+        </article>
+
+        <section class="card reviews-box" aria-label="Katılımcı Değerlendirmeleri">
+          <h2 style="margin-top:0;">Katılımcı Değerlendirmeleri</h2>
+          <div id="reviewsList"></div>
+        </section>
+      </div>
+
+      <aside class="card ticket-box" aria-label="Bilet Seçimi">
+        <h2>Bilet Seçimi</h2>
+        <p class="ticket-sub">Kategori ve adet seçerek dijital bilet simülasyonunu tamamlayın.</p>
+
+        <div class="tier-list" id="tierList"></div>
+
+        <div class="qty-row">
+          <span style="font-weight:600; font-size:0.92rem;">Bilet Adedi</span>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Adet azalt">−</button>
+            <strong id="qtyVal">1</strong>
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Adet artır">+</button>
+          </div>
+        </div>
+
+        <div class="summary-line"><span>Bilet Tutarı</span><span id="subtotalText">0 TL</span></div>
+        <div class="summary-line"><span>Hizmet Bedeli (%5)</span><span id="feeText">0 TL</span></div>
+        <div class="summary-total"><span>Toplam</span><span id="totalText">0 TL</span></div>
+
+        <form id="ticketForm">
+          <div class="form-group">
+            <label for="buyerName">Ad Soyad</label>
+            <input type="text" id="buyerName" required placeholder="Örn. Ece Yılmaz">
+          </div>
+          <div class="form-group">
+            <label for="buyerEmail">E-posta Adresi</label>
+            <input type="email" id="buyerEmail" required placeholder="ornek@eposta.com">
+          </div>
+          <button type="submit" class="btn-primary">Bileti Oluştur (Simülasyon)</button>
+        </form>
+
+        <div class="ticket-confirmation" id="ticketConfirm" role="status" aria-live="polite"></div>
+      </aside>
+    </div>
+
+    <section class="related-sec">
+      <h2>Benzer Yaklaşan Etkinlikler</h2>
+      <div class="related-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">EventHub</p>
+          <p style="margin:0; font-size:0.9rem;">Türkiye genelindeki konser, festival, tiyatro ve seminer etkinliklerini hızlı ve sade bir biletleme deneyimiyle buluşturan platform.</p>
+        </div>
+        <div>
+          <p class="footer-title">Menü</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="etkinlikler.html">Etkinlikler</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="hakkimizda.html">Hakkımızda</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Etkinlik Kategorileri</p>
+          <ul class="footer-links">
+            <li><a href="etkinlikler.html?kategori=konser">Konserler</a></li>
+            <li><a href="etkinlikler.html?kategori=seminer">Seminerler</a></li>
+            <li><a href="etkinlikler.html?kategori=festival">Festivaller</a></li>
+            <li><a href="etkinlikler.html?kategori=tiyatro">Tiyatro</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Yasal ve Politikalar</p>
+          <ul class="footer-links">
+            <li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li>
+            <li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li>
+            <li><a href="iletisim.html">Destek ve İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 EventHub Kültür ve Etkinlik Teknolojileri A.Ş. Tüm hakları saklıdır.</div>
+        <p style="margin:0;">Yasal Uyarı: Bu web sitesinde yer alan etkinlik tarihleri, mekan bilgileri ve bilet fiyatları organizatör duyurularına bağlı olarak değişiklik gösterebilir. Bilet satın alma ve favori ekleme akışları ön yüz (frontend) simülasyonu kapsamında sunulmaktadır.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var EVENTS = [
+        {
+          id: "istanbul-indie-gecesi", title: "İstanbul Indie & Alternatif Rock Gecesi", category: "konser", categoryLabel: "Konser",
+          isoDate: "2027-01-16T21:00:00+03:00", date: "16 Ocak 2027 • 21:00", venue: "Zorlu PSM Turkcell Sahnesi, İstanbul",
+          organizer: "Kuzey Sahne Prodüksiyon", extra: "150 dk • 18+", price: 650, image: "assets/images/konser-rock.webp",
+          summary: "Bağımsız müzik sahnesinin öne çıkan dört grubu özel akustik ve elektrik setleriyle aynı sahnede buluşuyor.",
+          description: "İstanbul Indie & Alternatif Rock Gecesi, yerel bağımsız müziğin yükselen isimlerini yüksek çözünürlüklü ses ve ışık tasarımıyla dinleyiciyle buluşturuyor. Akşam boyunca iki ara sahne performansı ve ana sahne kapanış setiyle kesintisiz bir canlı müzik deneyimi sunuluyor.",
+          tiers: [
+            { name: "Genel Giriş (Ayakta)", note: "Ana salon ayakta alan", price: 650 },
+            { name: "Sahne Önü", note: "Öncelikli giriş ve sahne önü alanı", price: 1050 },
+            { name: "Balkon Oturmalı", note: "Numaralı balkon koltuğu", price: 820 }
+          ],
+          reviews: [
+            { author: "Selin Karahan", rating: 5, text: "Ses dengesi çok iyiydi, kapıdaki QR geçişi beklemeden tamamlandı." },
+            { author: "Mert Aydın", rating: 5, text: "Program saatinde başladı, sahne geçişleri oldukça profesyoneldi." }
+          ]
+        },
+        {
+          id: "anadolu-senfoni-konseri", title: "Yeni Yıl Senfoni ve Film Müzikleri Konseri", category: "konser", categoryLabel: "Konser",
+          isoDate: "2027-01-24T20:00:00+03:00", date: "24 Ocak 2027 • 20:00", venue: "Atatürk Kültür Merkezi (AKM), İstanbul",
+          organizer: "İstanbul Filarmoni Vakfı", extra: "110 dk (Tek ara) • 7+", price: 520, image: "assets/images/konser-klasik.webp",
+          summary: "65 kişilik senfoni orkestrası eşliğinde klasik repertuvar ve unutulmaz sinema müzikleri seçkisi.",
+          description: "Atatürk Kültür Merkezi Türk Telekom Opera Salonu'nun üstün akustiğinde gerçekleşecek konser, klasik dönem uvertürleri ile modern sinema tarihinin ikonik orkestra düzenlemelerini tek gecede bir araya getiriyor.",
+          tiers: [
+            { name: "2. Kategori Balkon", note: "Numaralı koltuk", price: 520 },
+            { name: "1. Kategori Parter", note: "Orta salon görüş açısı", price: 780 },
+            { name: "Öğrenci Bileti", note: "Geçerli öğrenci kimliği ile", price: 320 }
+          ],
+          reviews: [
+            { author: "Deniz Aksoy", rating: 5, text: "AKM akustiği ve orkestra şefinin repertuvar seçimi harikaydı." },
+            { author: "Burak Şahin", rating: 4, text: "Bilet seçimi çok netti, salonda yerimizi kolayca bulduk." }
+          ]
+        },
+        {
+          id: "ege-acik-hava-festivali", title: "Ege Kıyı Müzik ve Sanat Festivali", category: "festival", categoryLabel: "Festival",
+          isoDate: "2027-05-14T16:00:00+03:00", date: "14 Mayıs 2027 • 16:00", venue: "Kültürpark Açıkhava Alanı, İzmir",
+          organizer: "Ege Kültür Kolektifi", extra: "2 Gün • Tüm Yaşlar", price: 1150, image: "assets/images/festival-acikhava.webp",
+          summary: "İki sahne, 14 sanatçı, tasarım pazarı ve açık hava gastronomi duraklarıyla baharın en büyük kıyı buluşması.",
+          description: "Ege Kıyı Müzik ve Sanat Festivali; gün batımından gece yarısına uzanan konserlerin yanı sıra sürdürülebilir tasarım atölyeleri, seramik sergileri ve yerel üreticilerin katıldığı gastronomi alanlarıyla çok disiplinli bir açık hava deneyimi sunuyor.",
+          tiers: [
+            { name: "Günlük Giriş", note: "Seçilen tek gün için tüm alanlara erişim", price: 1150 },
+            { name: "Kombine (2 Gün)", note: "Festival boyunca tam erişim", price: 1950 },
+            { name: "VIP Teras Kombine", note: "Gölge dinlenme alanı ve hızlı giriş", price: 2900 }
+          ],
+          reviews: [
+            { author: "Zeynep Demir", rating: 5, text: "Açık hava alan planlaması ve gölgelik noktalar çok iyi düşünülmüştü." }
+          ]
+        },
+        {
+          id: "bogazici-caz-gunleri", title: "Boğaziçi Avlu Caz Günleri", category: "festival", categoryLabel: "Festival",
+          isoDate: "2027-05-29T19:30:00+03:00", date: "29 Mayıs 2027 • 19:30", venue: "Harbiye Cemil Topuzlu Açıkhava, İstanbul",
+          organizer: "Boğaziçi Caz Platformu", extra: "180 dk • 12+", price: 890, image: "assets/images/festival-caz.webp",
+          summary: "Avrupa ve Türkiye'den çağdaş caz dörtlüleri açık hava akşamında doğaçlama performanslarla buluşuyor.",
+          description: "Boğaziçi Avlu Caz Günleri, modern caz, nu-jazz ve akustik oda müziği tınılarını yıldızların altında dinleyicilerle buluşturuyor. Konser öncesi kısa plak dinletisi ve sanatçı sohbeti de programa dahildir.",
+          tiers: [
+            { name: "Açıkhava Tribün", note: "Genel oturma düzeni", price: 890 },
+            { name: "Ön Protokol", note: "Sahneye en yakın sıralar", price: 1450 }
+          ],
+          reviews: [
+            { author: "Emre Kılıç", rating: 5, text: "Açık havada caz dinlemek için en keyifli organizasyonlardan biri." }
+          ]
+        },
+        {
+          id: "bir-kis-masali-tiyatro", title: "Bir Kış Masalı — Çağdaş Sahne Uyarlaması", category: "tiyatro", categoryLabel: "Tiyatro",
+          isoDate: "2027-02-07T20:30:00+03:00", date: "7 Şubat 2027 • 20:30", venue: "Moda Sahnesi, İstanbul",
+          organizer: "Yeni Dalga Tiyatro", extra: "105 dk • 13+", price: 380, image: "assets/images/tiyatro-sahne.webp",
+          summary: "Klasik metnin yalın dekor ve canlı keman eşliğinde günümüze uyarlanan etkileyici iki perdelik sahne yorumu.",
+          description: "İnsan ilişkileri, hafıza ve affetme temalarını merkeze alan Bir Kış Masalı, minimalist sahne tasarımı ve güçlü oyuncu kadrosuyla sezonun en çok konuşulan tiyatro yapımları arasında yer alıyor.",
+          tiers: [
+            { name: "Tam Bilet", note: "Ana salon numaralı koltuk", price: 380 },
+            { name: "Öğrenci Bileti", note: "Kimlik ibrazı gereklidir", price: 240 }
+          ],
+          reviews: [
+            { author: "İrem Yıldız", rating: 5, text: "Oyunculuklar ve ışık rejisi olağanüstüydü, kesinlikle izlenmeli." }
+          ]
+        },
+        {
+          id: "sessiz-tanik-dram", title: "Sessiz Tanık — İki Perdelik Dram", category: "tiyatro", categoryLabel: "Tiyatro",
+          isoDate: "2027-02-19T20:00:00+03:00", date: "19 Şubat 2027 • 20:00", venue: "Şinasi Sahnesi, Ankara",
+          organizer: "Başkent Sahne Sanatları", extra: "95 dk • 15+", price: 340, image: "assets/images/tiyatro-sahne.webp",
+          summary: "Bir mahkeme salonunun kapalı kapıları ardında gerçeğin farklı yüzlerini sorgulayan psikolojik dram.",
+          description: "Sessiz Tanık, tek mekânda geçen yüksek tempolu diyaloglarıyla seyirciyi karar mekanizmasının tam ortasına davet ediyor. Oyun sonrası yönetmen ve oyuncularla 20 dakikalık söyleşi düzenlenecektir.",
+          tiers: [
+            { name: "Tam Bilet", note: "Standart salon", price: 340 },
+            { name: "Öğrenci Bileti", note: "İndirimli kategori", price: 210 }
+          ],
+          reviews: [
+            { author: "Kaan Özdemir", rating: 5, text: "Temposu bir an bile düşmeyen çok sağlam bir tiyatro metni." }
+          ]
+        },
+        {
+          id: "dijital-urun-zirvesi", title: "Dijital Ürün, Yapay Zekâ ve Web Performans Zirvesi", category: "seminer", categoryLabel: "Seminer",
+          isoDate: "2027-02-12T09:30:00+03:00", date: "12 Şubat 2027 • 09:30", venue: "İş Sanat İş Kuleleri, İstanbul",
+          organizer: "WebStandartları Türkiye", extra: "Tam Gün • Sertifikalı", price: 450, image: "assets/images/seminer-teknoloji.webp",
+          summary: "Core Web Vitals, modern SEO mimarisi, erişilebilirlik ve ürün tasarımında yapay zekâ uygulamaları.",
+          description: "Yazılım geliştiriciler, ürün yöneticileri ve tasarımcılar için hazırlanan zirvede; 95+ PageSpeed optimizasyon vakaları, yapısal veri (Schema.org) stratejileri ve yalın ön yüz mimarileri uygulamalı oturumlarla ele alınıyor.",
+          tiers: [
+            { name: "Standart Katılım", note: "Tüm oturumlar + dijital sertifika", price: 450 },
+            { name: "Atölye + Zirve", note: "Öğleden sonra uygulamalı workshop dahil", price: 790 },
+            { name: "Öğrenci", note: "Üniversite öğrencilerine özel kontenjan", price: 190 }
+          ],
+          reviews: [
+            { author: "Cemre Yılmaz", rating: 5, text: "Teknik oturumlar doğrudan iş hayatında kullanılabilecek pratik örneklerle doluydu." }
+          ]
+        },
+        {
+          id: "cagdas-sanat-soylesisi", title: "Kent, Mimari ve Çağdaş Sanat Semineri", category: "seminer", categoryLabel: "Seminer",
+          isoDate: "2027-02-27T14:00:00+03:00", date: "27 Şubat 2027 • 14:00", venue: "CerModern, Ankara",
+          organizer: "Anadolu Kültür Platformu", extra: "120 dk • Tüm Yaşlar", price: 220, image: "assets/images/seminer-sanat.webp",
+          summary: "Kamusal alanlarda kültür-sanat organizasyonları, sergi küratörlüğü ve kent belleği üzerine panel.",
+          description: "Mimarlar, küratörler ve kültür yöneticilerinin katılımıyla gerçekleşecek seminerde; tarihi yapıların kültür-sanat merkezlerine dönüşümü ve sürdürülebilir izleyici toplulukları tartışılacak.",
+          tiers: [
+            { name: "Genel Katılım", note: "Panel + sergi turu", price: 220 },
+            { name: "Öğrenci", note: "İndirimli giriş", price: 120 }
+          ],
+          reviews: [
+            { author: "Elif Arslan", rating: 5, text: "CerModern atmosferi ve konuşmacıların sunumları oldukça ilham vericiydi." }
+          ]
+        }
+      ];
+
+      var FAV_KEY = "eventhub_favorites";
+      var params = new URLSearchParams(window.location.search);
+      var reqId = params.get("id");
+      var ev = EVENTS.find(function (item) { return item.id === reqId; }) || EVENTS[0];
+
+      function getFavs() {
+        try { return JSON.parse(localStorage.getItem(FAV_KEY) || "[]"); } catch (e) { return []; }
+      }
+      function saveFavs(list) {
+        try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); } catch (e) {}
+        document.getElementById("headerFavCount").textContent = list.length;
+      }
+
+      // Populate Page & Metadata
+      document.title = ev.title + " — Bilet ve Detaylar | EventHub";
+      var metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", ev.summary + " " + ev.date + " — " + ev.venue);
+
+      document.getElementById("crumbTitle").textContent = ev.title;
+      document.getElementById("evImage").src = ev.image;
+      document.getElementById("evImage").alt = ev.title;
+      document.getElementById("evCategory").textContent = ev.categoryLabel;
+      document.getElementById("evTitle").textContent = ev.title;
+      document.getElementById("evSummary").textContent = ev.summary;
+      document.getElementById("evDate").textContent = ev.date;
+      document.getElementById("evVenue").textContent = ev.venue;
+      document.getElementById("evOrganizer").textContent = ev.organizer;
+      document.getElementById("evMetaExtra").textContent = ev.extra;
+      document.getElementById("evDescription").textContent = ev.description;
+
+      // Update JSON-LD dynamically for current event
+      var schemaEl = document.getElementById("dynamicSchema");
+      if (schemaEl) {
+        var schemaObj = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://eventhub.com.tr/" },
+                { "@type": "ListItem", "position": 2, "name": "Etkinlikler", "item": "https://eventhub.com.tr/etkinlikler.html" },
+                { "@type": "ListItem", "position": 3, "name": ev.title, "item": "https://eventhub.com.tr/etkinlik-detay.html?id=" + ev.id }
+              ]
+            },
+            {
+              "@type": "Event",
+              "name": ev.title,
+              "startDate": ev.isoDate,
+              "eventStatus": "https://schema.org/EventScheduled",
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "image": "https://eventhub.com.tr/" + ev.image,
+              "description": ev.description,
+              "location": { "@type": "Place", "name": ev.venue },
+              "organizer": { "@type": "Organization", "name": ev.organizer },
+              "offers": {
+                "@type": "Offer",
+                "price": String(ev.price),
+                "priceCurrency": "TRY",
+                "availability": "https://schema.org/InStock",
+                "url": "https://eventhub.com.tr/etkinlik-detay.html?id=" + ev.id
+              },
+              "review": ev.reviews.map(function (r) {
+                return {
+                  "@type": "Review",
+                  "author": { "@type": "Person", "name": r.author },
+                  "reviewRating": { "@type": "Rating", "ratingValue": String(r.rating), "bestRating": "5" },
+                  "reviewBody": r.text
+                };
+              })
+            }
+          ]
+        };
+        schemaEl.textContent = JSON.stringify(schemaObj);
+      }
+
+      // Reviews
+      document.getElementById("reviewsList").innerHTML = ev.reviews.map(function (r) {
+        var stars = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+        return '<div class="review-item">' +
+          '<div class="review-head"><strong>' + r.author + '</strong><span class="stars" aria-label="' + r.rating + ' üzerinden 5 yıldız">' + stars + '</span></div>' +
+          '<p>' + r.text + '</p>' +
+        '</div>';
+      }).join("");
+
+      // Favorites
+      var favBtn = document.getElementById("detailFavBtn");
+      function syncFav() {
+        var favs = getFavs();
+        document.getElementById("headerFavCount").textContent = favs.length;
+        var isFav = favs.indexOf(ev.id) !== -1;
+        favBtn.setAttribute("aria-pressed", isFav ? "true" : "false");
+        favBtn.textContent = isFav ? "♥ Favorilerimde" : "♡ Favorilere Ekle";
+      }
+      favBtn.addEventListener("click", function () {
+        var favs = getFavs();
+        var idx = favs.indexOf(ev.id);
+        if (idx === -1) favs.push(ev.id); else favs.splice(idx, 1);
+        saveFavs(favs);
+        syncFav();
+      });
+      syncFav();
+
+      // Ticket Tiers & Calculation
+      var selectedTierIdx = 0;
+      var qty = 1;
+      var tierList = document.getElementById("tierList");
+
+      function renderTiers() {
+        tierList.innerHTML = ev.tiers.map(function (t, idx) {
+          var sel = idx === selectedTierIdx;
+          return '<label class="tier-option' + (sel ? ' selected' : '') + '">' +
+            '<span><input type="radio" name="tier" value="' + idx + '"' + (sel ? ' checked' : '') + '>' +
+            '<span class="tier-name">' + t.name + '</span><span class="tier-note">' + t.note + '</span></span>' +
+            '<span class="tier-price">' + t.price.toLocaleString("tr-TR") + ' TL</span>' +
+          '</label>';
+        }).join("");
+        updateTotals();
+      }
+
+      function updateTotals() {
+        var unit = ev.tiers[selectedTierIdx].price;
+        var subtotal = unit * qty;
+        var fee = Math.round(subtotal * 0.05);
+        var total = subtotal + fee;
+        document.getElementById("qtyVal").textContent = qty;
+        document.getElementById("subtotalText").textContent = subtotal.toLocaleString("tr-TR") + " TL";
+        document.getElementById("feeText").textContent = fee.toLocaleString("tr-TR") + " TL";
+        document.getElementById("totalText").textContent = total.toLocaleString("tr-TR") + " TL";
+      }
+
+      tierList.addEventListener("change", function (e) {
+        if (e.target && e.target.name === "tier") {
+          selectedTierIdx = parseInt(e.target.value, 10);
+          renderTiers();
+        }
+      });
+      document.getElementById("qtyMinus").addEventListener("click", function () { if (qty > 1) { qty--; updateTotals(); } });
+      document.getElementById("qtyPlus").addEventListener("click", function () { if (qty < 6) { qty++; updateTotals(); } });
+
+      document.getElementById("ticketForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("buyerName").value.trim();
+        var email = document.getElementById("buyerEmail").value.trim();
+        var tier = ev.tiers[selectedTierIdx];
+        var total = Math.round(tier.price * qty * 1.05);
+        var pnr = "EH-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+        var box = document.getElementById("ticketConfirm");
+        box.innerHTML = '<strong>Bilet rezervasyonunuz oluşturuldu!</strong><br>' +
+          name + ' adına <strong>' + qty + ' adet ' + tier.name + '</strong> (' + total.toLocaleString("tr-TR") + ' TL) hazırlandı. ' +
+          'Özet bilgisi <em>' + email + '</em> adresine simüle edildi.<br>' +
+          '<span class="pnr-code">PNR: ' + pnr + '</span>';
+        box.classList.add("show");
+      });
+
+      // Related Events
+      var related = EVENTS.filter(function (item) { return item.id !== ev.id; }).slice(0, 3);
+      document.getElementById("relatedGrid").innerHTML = related.map(function (item) {
+        return '<article class="mini-card">' +
+          '<a href="etkinlik-detay.html?id=' + item.id + '"><img src="' + item.image + '" alt="' + item.title + '" width="800" height="450" loading="lazy"></a>' +
+          '<div class="mini-card-body">' +
+            '<span style="font-size:0.78rem; color:var(--accent-dark); font-weight:700;">' + item.date + '</span>' +
+            '<h3><a href="etkinlik-detay.html?id=' + item.id + '">' + item.title + '</a></h3>' +
+            '<p>' + item.venue + '</p>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+
+      var toggle = document.getElementById("menuToggle");
+      var nav = document.getElementById("mainNav");
+      toggle.addEventListener("click", function () {
+        var open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      renderTiers();
+    })();
+  </script>
+</body>
+</html>
