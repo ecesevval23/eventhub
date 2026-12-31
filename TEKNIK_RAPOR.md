@@ -17,7 +17,7 @@ Görevde framework kullanılmaması (React, Bootstrap, Tailwind vb.) ve CSS ile 
 - **Etkinlikler (`etkinlikler.html`):** Konser, Seminer, Festival ve Tiyatro sekmeleri, şehir seçimi, kelime arama, tarih/fiyat sıralaması ve "Sadece Favorilerim" görünümü. Üst menüdeki alt kategorilerden gelen `?kategori=...` parametresini doğrudan okuyarak ilgili kategoriyi açar.
 - **Dinamik Etkinlik Detay (`etkinlik-detay.html`):** Kartlardan gelen `?id=...` parametresine göre ilgili etkinliğin başlığını, açıklamasını, mekanını, bilet seçeneklerini ve katılımcı yorumlarını tek bir şablon sayfa üzerinden dinamik olarak yükler. Ayrıca seçilen bilet tipi ve adede göre toplam tutarı (%5 hizmet bedeli dahil) hesaplayıp PNR kodlu bir bilet simülasyonu üretir.
 - **Blog / Duyurular (`blog.html`):** Görevde istenen 5 ana başlıkta (Konser kültürü, Açık hava etkinlikleri, Kültür-sanat organizasyonları, Festival türleri, Online biletleme sistemleri) H1–H2–H3 başlık sırasıyla 8.000 kelimenin üzerinde SEO uyumlu rehber içeriği barındırır. Uzun sayfada okuma kolaylığı için sol tarafta sabit bir "İçindekiler" menüsü ekledim.
-- **Kurumsal ve Yasal Sayfalar:** `hakkimizda.html`, `iletisim.html`, `gizlilik-politikasi.html` ve `kvkk.html`.
+- **Kurumsal ve Yasal Sayfalar:** `hakkimizda.html` (hikâye, kullanıcı deneyimi yaklaşımı ve organizatör iş birliği), `iletisim.html`, `gizlilik-politikasi.html` ve `kvkk.html`.
 
 Üst menüde (Header) görevde belirtilen tüm bağlantılar ve Etkinlikler altındaki 4 kategori yer alır. Alt bölümde (Footer) ise tüm menü tekrar edilmiş, telif hakkı ve yasal uyarı metni eklenmiştir.
 
@@ -57,7 +57,7 @@ Sayfaların hem masaüstünde hem mobilde hızlı açılması ve Google PageSpee
 
 1. **Inline CSS ve JS:** Harici stil ve script dosyaları yerine sade inline `<style>` ve `<script>` blokları kullanarak tarayıcının sayfa çizimini bekleten ekstra ağ isteklerini kaldırdım.
 2. **Sistem Fontları:** Harici font dosyası indirmek yerine cihazın kendi sistem fontlarını (`system-ui`) tercih ettim; böylece font yükleme gecikmesi yaşanmıyor.
-3. **Görsel Optimizasyonu:** Etkinlik ve blog görselleri `800×450` (16:9) oranında **WebP** formatına dönüştürülerek hafif boyutlarda (ortalama 30–70 KB) kaydedildi.
+3. **Görsel Optimizasyonu:** Etkinlik ve blog yazıları için birbirinden ayrı, içerikle uyumlu gerçek görseller `800×450` (16:9) oranında **WebP** formatına dönüştürülerek hafif boyutlarda (ortalama 50 KB) kaydedildi.
 4. **Lazy Loading ve Kayma (CLS) Önleme:** İlk ekranda görünen ana görseller öncelikli (`fetchpriority="high"`), sayfanın alt kısımlarında kalan tüm görseller ise `loading="lazy"` ile yüklenecek şekilde ayarlandı. Tüm görsellere sabit `width` ve `height` değerleri verilerek yüklenme sırasında sayfa kayması engellendi.
 
 ---
